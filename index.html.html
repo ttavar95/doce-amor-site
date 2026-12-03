@@ -1,0 +1,2746 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doce Amor | Brigadeiros Gourmet e Bolos Artesanais</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Títulos) e Plus Jakarta Sans (Interface) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome para ícones limpos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              serif: ['"Playfair Display"', "serif"],
+            },
+            colors: {
+              brand: {
+                cream: "#FDF9F7",
+                blush: "#FBECEF",
+                rose: "#8B261D",      // Marrom-avermelhado principal extraído da logo
+                roseDark: "#6E1C14",  // Tom mais escuro para hover
+                cocoa: "#4A1510",     // Marrom profundo para textos e contrastes
+                cocoaLight: "#7A4943",// Marrom suave para descrições
+                pink: "#F5A3B2",      // Rosa do brigadeiro da logo
+                gold: "#D49A5A",
+                whatsapp: "#25D366",
+                whatsappDark: "#1EBE5D",
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-brand-cream text-brand-cocoa font-sans antialiased selection:bg-brand-rose selection:text-white overflow-x-hidden pb-20 sm:pb-0"
+  >
+    <!-- Lembrete no Começo do Site (Sinal de 50% para confecção) -->
+    <div
+      class="bg-brand-rose text-white text-[11px] sm:text-sm py-2 sm:py-2.5 px-3 sm:px-4 text-center font-medium shadow-xs leading-snug"
+    >
+      <div class="max-w-6xl mx-auto flex items-center justify-center gap-2">
+        <i class="fa-solid fa-circle-info shrink-0 text-brand-pink"></i>
+        <span>
+          <strong>Importante:</strong> Para confirmarmos a encomenda e iniciarmos a confecção dos seus doces, solicitamos o pagamento antecipado de <strong>50% do valor via Pix</strong>.
+        </span>
+      </div>
+    </div>
+
+    <!-- Cabeçalho Fixo Responsivo -->
+    <header
+      id="main-header"
+      class="sticky top-0 z-30 bg-brand-cream/95 backdrop-blur-md border-b border-brand-rose/15"
+    >
+      <div
+        class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3"
+      >
+        <!-- Marca -->
+        <a
+          href="#home-hero"
+          onclick="showCatalog(event, true)"
+          class="flex items-center gap-2 sm:gap-2.5 group min-w-0"
+        >
+          <img
+            src="imagens/logo/LOGO DOCE AMOR.png"
+            alt="Logo Doce Amor"
+            onerror="handleLogoFallback(this)"
+            class="w-10 h-10 sm:w-14 sm:h-14 object-contain rounded-full bg-white p-0.5 border border-brand-rose/20 shadow-xs shrink-0"
+          />
+          <div class="truncate">
+            <span
+              class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-brand-rose block leading-none truncate"
+              >Doce Amor</span
+            >
+            <span
+              class="text-[9px] sm:text-[11px] uppercase tracking-wider sm:tracking-widest text-brand-cocoaLight font-semibold block truncate mt-0.5"
+              >Brigadeiros Gourmet</span
+            >
+          </div>
+        </a>
+
+        <!-- Menu Principal Superior -->
+        <nav class="flex items-center gap-0.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="showCatalog(event, true)"
+            class="text-xs sm:text-sm font-semibold text-brand-cocoa hover:text-brand-rose transition-colors px-2 sm:px-3 py-2 rounded-xl hover:bg-brand-blush/70"
+          >
+            Início
+          </button>
+          <a
+            href="#cardapio"
+            onclick="showCatalog(event, false)"
+            class="hidden md:inline-block text-sm font-semibold text-brand-cocoaLight hover:text-brand-rose transition-colors px-3 py-2 rounded-xl hover:bg-brand-blush/70"
+          >
+            Cardápio
+          </a>
+          <button
+            type="button"
+            onclick="showStory()"
+            class="text-xs sm:text-sm font-semibold text-brand-cocoa hover:text-brand-rose transition-colors px-2 sm:px-3 py-2 rounded-xl hover:bg-brand-blush/70 whitespace-nowrap"
+          >
+            Minha História
+          </button>
+          <a
+            href="https://wa.me/5585982097071"
+            target="_blank"
+            rel="noopener"
+            class="hidden lg:inline-block text-sm font-semibold text-brand-cocoaLight hover:text-brand-rose transition-colors px-3 py-2 rounded-xl hover:bg-brand-blush/70"
+            >Contato</a
+          >
+
+          <!-- Botão do Carrinho com Contador -->
+          <button
+            id="open-cart-btn"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Abrir carrinho de compras"
+            class="relative flex items-center gap-1.5 sm:gap-2 bg-brand-rose hover:bg-brand-roseDark text-white px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 ml-0.5 sm:ml-1"
+          >
+            <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+            <span class="hidden sm:inline">Minha Sacola</span>
+            <span
+              id="cart-badge"
+              class="bg-brand-pink text-brand-cocoa text-[11px] sm:text-xs font-extrabold min-w-[20px] sm:min-w-[22px] h-[20px] sm:h-[22px] px-1 sm:px-1.5 rounded-full flex items-center justify-center transition-transform"
+            >
+              0
+            </span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Conteúdo da Página Inicial -->
+    <div id="home-view">
+      <!-- Banner Hero -->
+      <section
+        id="home-hero"
+        class="relative overflow-hidden bg-gradient-to-b from-brand-blush/80 to-brand-cream pt-8 pb-12 sm:pt-16 sm:pb-20 border-b border-brand-rose/10"
+      >
+        <div
+          class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+        >
+          <!-- Texto Principal -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-rose/20 text-brand-rose text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-xs"
+            >
+              <i class="fa-brands fa-whatsapp text-sm text-brand-whatsapp"></i>
+              Pedido rápido direto pelo WhatsApp
+            </div>
+
+            <h1
+              class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-brand-cocoa leading-[1.14]"
+            >
+              Doces feitos com amor para
+              <span class="italic text-brand-rose">adoçar seu dia.</span>
+            </h1>
+
+            <p
+              class="text-sm sm:text-lg text-brand-cocoaLight max-w-xl mx-auto lg:mx-0 leading-relaxed"
+            >
+              Escolha seus brigadeiros gourmet, tradicionais e bolos no cardápio
+              abaixo, monte sua sacola e envie o pedido prontinho para o nosso
+              WhatsApp com um clique.
+            </p>
+
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1"
+            >
+              <a
+                href="#cardapio"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brand-rose hover:bg-brand-roseDark text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-rose/25 transition-all flex items-center justify-center gap-2"
+              >
+                <span>Explorar Cardápio</span>
+                <i class="fa-solid fa-arrow-down text-xs"></i>
+              </a>
+              <button
+                onclick="toggleCartDrawer(true)"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-blush text-brand-cocoa border border-brand-rose/20 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-bag-shopping text-brand-rose"></i>
+                <span>Ver Sacola (<span id="hero-cart-count">0</span>)</span>
+              </button>
+            </div>
+
+            <!-- Selos de Confiança -->
+            <div
+              class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-brand-cocoaLight font-medium"
+            >
+              <span class="flex items-center gap-1.5"
+                ><i class="fa-solid fa-heart text-brand-rose"></i> Retirada
+                no local ou envio via Uber</span
+              >
+              <span class="flex items-center gap-1.5"
+                ><i class="fa-solid fa-heart text-brand-rose"></i> Sinal de
+                50% no Pix para encomendas</span
+              >
+            </div>
+          </div>
+
+          <!-- Vitrine Visual com a Logo -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-xs sm:max-w-md">
+              <div
+                class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-white flex items-center justify-center p-5 sm:p-6"
+              >
+                <img
+                  src="imagens/logo/LOGO DOCE AMOR.png"
+                  onerror="handleLogoFallback(this)"
+                  alt="Logo Doce Amor Brigadeiros Gourmet"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <!-- Card flutuante informativo -->
+              <div
+                class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 bg-white p-3.5 sm:p-4 rounded-2xl shadow-xl border border-brand-rose/15 flex items-center gap-3"
+              >
+                <div
+                  class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-green-100 text-green-700 flex items-center justify-center shrink-0"
+                >
+                  <i class="fa-brands fa-whatsapp text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-[11px] font-bold uppercase tracking-wider text-brand-cocoaLight"
+                  >
+                    Sem cadastro complexo
+                  </p>
+                  <p class="text-xs sm:text-sm font-bold text-brand-cocoa">
+                    Checkout direto no WhatsApp
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Como Funciona -->
+      <section
+        id="como-funciona"
+        class="py-8 sm:py-10 bg-white border-b border-brand-rose/10"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-cream">
+              <div
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-rose/15 text-brand-rose font-bold flex items-center justify-center shrink-0 text-sm"
+              >
+                1
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-cocoa text-sm sm:text-base">
+                  Escolha seus doces e bolos
+                </h3>
+                <p class="text-xs sm:text-sm text-brand-cocoaLight mt-0.5">
+                  Navegue pelas categorias, personalize seus sabores e adicione à
+                  sacola.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-cream">
+              <div
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-rose/15 text-brand-rose font-bold flex items-center justify-center shrink-0 text-sm"
+              >
+                2
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-cocoa text-sm sm:text-base">
+                  Preencha o recebimento
+                </h3>
+                <p class="text-xs sm:text-sm text-brand-cocoaLight mt-0.5">
+                  Escolha retirada no local ou envio via Uber e gere o QR Code Pix
+                  dos 50%.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-cream">
+              <div
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-green-100 text-green-700 font-bold flex items-center justify-center shrink-0 text-sm"
+              >
+                3
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-cocoa text-sm sm:text-base">
+                  Envie no WhatsApp
+                </h3>
+                <p class="text-xs sm:text-sm text-brand-cocoaLight mt-0.5">
+                  O sistema monta o resumo calculado e abre nossa conversa pronta
+                  para enviar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catálogo de Produtos -->
+      <main id="cardapio" class="max-w-6xl mx-auto px-3.5 sm:px-6 py-10 sm:py-16">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10"
+        >
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span
+                class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-brand-rose"
+                >Feitos com ingredientes selecionados</span
+              >
+              <span
+                id="data-source-badge"
+                class="hidden text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-blush text-brand-rose border border-brand-rose/15"
+              ></span>
+            </div>
+            <h2
+              class="font-serif text-2xl sm:text-4xl font-bold text-brand-cocoa mt-1"
+            >
+              Nosso Cardápio
+            </h2>
+          </div>
+
+          <!-- Abas de Filtro por Categoria -->
+          <div class="w-full md:w-auto">
+            <div
+              id="category-tabs"
+              class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2"
+              role="tablist"
+              aria-label="Categorias do cardápio"
+            >
+              <!-- Botões de categoria injetados via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado de Carregamento do Cardápio -->
+        <div id="products-loading" class="py-16 text-center space-y-3 hidden">
+          <div
+            class="w-10 h-10 border-4 border-brand-rose/30 border-t-brand-rose rounded-full animate-spin mx-auto"
+          ></div>
+          <p class="text-sm font-medium text-brand-cocoaLight">
+            Sincronizando cardápio com a planilha...
+          </p>
+        </div>
+
+        <!-- Grid de Produtos (Renderizado via JavaScript com Galeria Carrossel lateral compacta) -->
+        <div
+          id="products-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          <!-- Cards injetados dinamicamente -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Página Minha História -->
+    <section
+      id="story-screen"
+      class="hidden min-h-[calc(100vh-8rem)] max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14"
+    >
+      <div
+        class="bg-white rounded-3xl overflow-hidden shadow-sm border border-brand-rose/15"
+      >
+        <div class="bg-brand-blush/60 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 sm:gap-6 border-b border-brand-rose/10">
+          <img
+            src="imagens/logo/LOGO DOCE AMOR.png"
+            onerror="handleLogoFallback(this)"
+            alt="Logo Doce Amor"
+            class="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-full bg-white p-2 shadow-sm border border-brand-rose/20 shrink-0"
+          />
+          <div class="text-center sm:text-left">
+            <p
+              class="text-xs font-bold uppercase tracking-widest text-brand-rose mb-1.5"
+            >
+              Desde 2021, espalhando carinho
+            </p>
+            <h2
+              class="font-serif text-2xl sm:text-4xl font-bold text-brand-cocoa"
+            >
+              Nossa Doce História
+            </h2>
+            <p class="text-xs sm:text-sm text-brand-cocoaLight mt-1.5">
+              Instagram: <a href="https://instagram.com/brigade_doceamor" target="_blank" rel="noopener" class="font-semibold text-brand-rose hover:underline">@brigade_doceamor</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-10">
+          <div
+            class="space-y-4 sm:space-y-5 text-sm sm:text-base leading-relaxed text-brand-cocoaLight"
+          >
+            <p>
+              A Doce Amor nasceu em 2021, no coração de uma sonhadora chamada
+              Amanda Diully, que sempre acreditou que um doce pode transformar
+              momentos simples em lembranças especiais.
+            </p>
+            <p>
+              O que começou como uma paixão dentro de casa – preparar
+              brigadeiros e bolos para familiares e amigos – logo se transformou
+              em um propósito: espalhar carinho e sabor em cada receita. Assim
+              surgiu a nossa brigaderia, com o desejo de levar não apenas doces,
+              mas também emoções, afeto e felicidade em cada pedacinho.
+            </p>
+            <p>
+              Na Doce Amor, cada brigadeiro é preparado com ingredientes
+              selecionados e muito cuidado, garantindo qualidade, frescor e
+              aquele sabor caseiro que aquece o coração. Mais do que doces,
+              entregamos um pedacinho de amor em cada detalhe, porque
+              acreditamos que o segredo de um bom doce está em quem o faz e no
+              amor colocado em cada receita.
+            </p>
+            <p>
+              De 2021 até hoje, seguimos crescendo com a confiança e carinho dos
+              nossos clientes, sempre mantendo a essência: transformar momentos
+              comuns em ocasiões inesquecíveis. Seja para uma celebração
+              especial ou para adoçar o seu dia, a Doce Amor está aqui para
+              deixar cada instante mais doce e cheio de afeto.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-brand-rose/10 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="showCatalog(event, true)"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brand-rose px-6 py-3 text-sm font-bold text-white hover:bg-brand-roseDark transition-colors"
+            >
+              <i class="fa-solid fa-arrow-left"></i> Voltar ao Início
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer
+      id="site-footer"
+      class="bg-brand-cocoa text-brand-cream/85 py-10 mt-8"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+      >
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <img
+            src="imagens/logo/LOGO DOCE AMOR.png"
+            onerror="handleLogoFallback(this)"
+            alt="Logo Doce Amor"
+            class="w-12 h-12 rounded-full bg-white p-0.5 object-contain"
+          />
+          <div>
+            <p class="font-serif text-xl font-bold text-white">Doce Amor</p>
+            <p class="text-xs text-brand-cream/70 mt-0.5">
+              Feito com amor desde 2021 • @brigade_doceamor
+            </p>
+          </div>
+        </div>
+        <div class="text-xs text-brand-cream/80">
+          <p>WhatsApp: (85) 98209-7071</p>
+          <button
+            type="button"
+            onclick="showStory()"
+            class="mt-2.5 text-xs font-semibold text-brand-pink underline underline-offset-4 hover:text-white"
+          >
+            Minha História
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botão Flutuante Mobile para Carrinho (visível quando há itens) -->
+    <div
+      id="mobile-floating-bar"
+      class="fixed bottom-3 inset-x-3 z-20 sm:hidden hidden"
+    >
+      <button
+        onclick="toggleCartDrawer(true)"
+        class="w-full bg-brand-rose text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center justify-between font-bold text-sm border border-white/15 active:scale-[0.99] transition-transform"
+      >
+        <div class="flex items-center gap-2.5">
+          <span
+            id="floating-count"
+            class="bg-brand-pink text-brand-cocoa text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center"
+            >0</span
+          >
+          <span>Ver minha sacola</span>
+        </div>
+        <span id="floating-total" class="text-white font-extrabold"
+          >R$ 0,00</span
+        >
+      </button>
+    </div>
+
+    <!-- Toast de Notificação (Feedback ao adicionar item) -->
+    <div
+      id="toast-notification"
+      class="fixed top-20 inset-x-4 sm:inset-x-auto sm:right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
+    >
+      <div
+        class="bg-brand-cocoa text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium border border-white/10 max-w-md mx-auto sm:mx-0"
+      >
+        <div
+          class="w-7 h-7 rounded-full bg-brand-whatsapp/20 text-brand-whatsapp flex items-center justify-center shrink-0"
+        >
+          <i class="fa-solid fa-check text-xs"></i>
+        </div>
+        <span id="toast-message">Item adicionado à sacola!</span>
+      </div>
+    </div>
+
+    <!-- Overlay Escuro da Gaveta Lateral -->
+    <div
+      id="cart-backdrop"
+      onclick="toggleCartDrawer(false)"
+      class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"
+    ></div>
+
+    <!-- Gaveta Lateral do Carrinho e Checkout (Slide-over Drawer) -->
+    <aside
+      id="cart-drawer"
+      aria-label="Sacola de compras e checkout"
+      class="fixed top-0 right-0 h-dvh w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    >
+      <!-- Cabeçalho da Gaveta -->
+      <div
+        class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-brand-rose/15 flex items-center justify-between bg-brand-cream shrink-0"
+      >
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-brand-rose text-lg"></i>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-cocoa">
+            Sua Sacola
+          </h2>
+          <span
+            id="drawer-count-label"
+            class="text-xs font-bold bg-brand-blush text-brand-rose px-2.5 py-0.5 rounded-full"
+            >0 itens</span
+          >
+        </div>
+        <button
+          onclick="toggleCartDrawer(false)"
+          aria-label="Fechar sacola"
+          class="w-9 h-9 rounded-xl bg-white hover:bg-brand-blush text-brand-cocoa flex items-center justify-center border border-brand-rose/15 transition-colors"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Corpo Rolável da Gaveta (Itens + Formulário de Checkout) -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+        <!-- Estado Vazio -->
+        <div id="empty-cart-state" class="py-12 text-center space-y-4">
+          <div
+            class="w-16 h-16 rounded-3xl bg-brand-blush text-brand-rose mx-auto flex items-center justify-center text-2xl"
+          >
+            <i class="fa-solid fa-cookie-bite"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-brand-cocoa text-lg">
+              Sua sacola está vazia
+            </h3>
+            <p class="text-sm text-brand-cocoaLight mt-1 max-w-xs mx-auto">
+              Adicione bolos ou brigadeiros do cardápio para montar seu
+              pedido.
+            </p>
+          </div>
+          <button
+            onclick="toggleCartDrawer(false)"
+            class="px-5 py-2.5 rounded-xl bg-brand-rose text-white text-sm font-bold hover:bg-brand-roseDark transition-colors"
+          >
+            Escolher produtos
+          </button>
+        </div>
+
+        <!-- Lista de Itens no Carrinho -->
+        <div id="cart-items-container" class="space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-brand-cocoaLight"
+              >Itens selecionados</span
+            >
+            <button
+              onclick="clearCart()"
+              class="text-xs font-semibold text-red-600 hover:underline"
+            >
+              Limpar sacola
+            </button>
+          </div>
+          <div id="cart-items-list" class="space-y-3">
+            <!-- Itens renderizados via JS -->
+          </div>
+        </div>
+
+        <!-- Formulário de Checkout -->
+        <form
+          id="checkout-form"
+          onsubmit="handleCheckoutSubmit(event)"
+          class="space-y-4 pt-4 border-t border-brand-rose/15 hidden"
+          novalidate
+        >
+          <h3
+            class="font-serif text-lg font-bold text-brand-cocoa flex items-center gap-2"
+          >
+            <i class="fa-solid fa-clipboard-list text-brand-rose text-sm"></i>
+            Dados para o Pedido
+          </h3>
+
+          <!-- Alerta de validação inline -->
+          <div
+            id="form-error-box"
+            class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2"
+          >
+            <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
+            <span id="form-error-text"
+              >Por favor, preencha os campos obrigatórios.</span
+            >
+          </div>
+
+          <!-- Nome do Cliente -->
+          <div>
+            <label
+              for="customer-name"
+              class="block text-xs font-bold text-brand-cocoa mb-1"
+            >
+              Seu Nome <span class="text-brand-rose">*</span>
+            </label>
+            <input
+              type="text"
+              id="customer-name"
+              placeholder="Ex: Mariana Silva"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-brand-rose/20 bg-brand-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose focus:bg-white transition-all"
+            />
+          </div>
+
+          <!-- Tipo de Recebimento: Retirada no local ou Envio via Uber -->
+          <div>
+            <span class="block text-xs font-bold text-brand-cocoa mb-1"
+              >Como deseja receber?</span
+            >
+            <p class="text-[11px] text-brand-cocoaLight mb-2 leading-relaxed">
+              Até o momento trabalhamos apenas com <strong>retirada no local</strong> e <strong>envios via Uber</strong>.
+            </p>
+
+            <div
+              class="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 bg-brand-cream rounded-xl border border-brand-rose/15"
+            >
+              <button
+                type="button"
+                id="btn-type-pickup"
+                onclick="setDeliveryType('retirada')"
+                class="py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-brand-cocoa shadow-xs transition-all"
+              >
+                <i class="fa-solid fa-store text-brand-rose"></i>
+                <span>Retirada no local</span>
+              </button>
+              <button
+                type="button"
+                id="btn-type-uber"
+                onclick="setDeliveryType('uber')"
+                class="py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-brand-cocoaLight hover:text-brand-cocoa transition-all"
+              >
+                <i class="fa-solid fa-car-side"></i>
+                <span>Envio via Uber</span>
+              </button>
+            </div>
+
+            <!-- Caixa informativa dinâmica conforme escolha -->
+            <div
+              id="delivery-info-box"
+              class="mt-2.5 p-3 rounded-xl bg-brand-blush/70 border border-brand-rose/20 text-xs text-brand-cocoa leading-relaxed flex items-start gap-2.5"
+            >
+              <i
+                id="delivery-info-icon"
+                class="fa-brands fa-whatsapp text-brand-whatsapp text-base mt-0.5 shrink-0"
+              ></i>
+              <span id="delivery-info-text">
+                Ao concluir o pedido, encaminharemos o nosso endereço completo via WhatsApp para a retirada.
+              </span>
+            </div>
+          </div>
+
+          <!-- Forma de Pagamento (Somente Pix com QR Code ou Outra forma tratada via WhatsApp) -->
+          <div>
+            <span class="block text-xs font-bold text-brand-cocoa mb-1.5">
+              Forma de Pagamento <span class="text-brand-rose">*</span>
+            </span>
+
+            <div
+              class="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 bg-brand-cream rounded-xl border border-brand-rose/15"
+            >
+              <button
+                type="button"
+                id="btn-pay-pix"
+                onclick="setPaymentType('pix')"
+                class="py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-brand-cocoa shadow-xs transition-all"
+              >
+                <i class="fa-brands fa-pix text-brand-rose"></i>
+                <span>Pix (QR Code)</span>
+              </button>
+              <button
+                type="button"
+                id="btn-pay-other"
+                onclick="setPaymentType('outro')"
+                class="py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-brand-cocoaLight hover:text-brand-cocoa transition-all"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Outra forma</span>
+              </button>
+            </div>
+
+            <!-- Aviso exibido caso o cliente deseje outra forma de pagamento -->
+            <div
+              id="other-payment-info-box"
+              class="hidden mt-2.5 p-3 rounded-xl bg-brand-blush/70 border border-brand-rose/20 text-xs text-brand-cocoa leading-relaxed flex items-start gap-2.5"
+            >
+              <i
+                class="fa-brands fa-whatsapp text-brand-whatsapp text-base mt-0.5 shrink-0"
+              ></i>
+              <span>
+                Caso deseje outra forma de pagamento, o método de pagamento será tratado diretamente via <strong>WhatsApp</strong> após o envio do pedido.
+              </span>
+            </div>
+          </div>
+
+          <!-- Painel QR Code Pix 50% (Exibido quando Pix está selecionado) -->
+          <div
+            id="pix-qrcode-box"
+            class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-b from-brand-blush/70 to-brand-cream border border-brand-rose/30 text-center space-y-3"
+          >
+            <div class="flex items-center justify-center gap-1.5 text-brand-rose font-bold text-xs uppercase tracking-wider">
+              <i class="fa-brands fa-pix text-sm"></i>
+              <span>Sinal de 50% para Confecção</span>
+            </div>
+
+            <p class="text-xs text-brand-cocoaLight leading-relaxed">
+              Para iniciar a produção dos seus doces, realize o Pix referente a <strong>50% do valor total</strong>:
+            </p>
+
+            <div class="bg-white rounded-xl py-2 px-3 border border-brand-rose/15 inline-block">
+              <span class="text-[11px] text-brand-cocoaLight block">Valor do Sinal (50%)</span>
+              <strong id="pix-deposit-value" class="text-xl font-extrabold text-brand-rose">R$ 0,00</strong>
+            </div>
+
+            <!-- Imagem do QR Code Pix -->
+            <div class="flex justify-center">
+              <div class="p-2.5 bg-white rounded-2xl border border-brand-rose/15 shadow-xs inline-block">
+                <img
+                  id="pix-qr-image"
+                  src=""
+                  alt="QR Code Pix 50%"
+                  class="w-40 h-40 sm:w-44 sm:h-44 object-contain mx-auto"
+                />
+              </div>
+            </div>
+
+            <!-- Pix Copia e Cola -->
+            <div class="text-left space-y-1">
+              <span class="block text-[11px] font-bold text-brand-cocoaLight">
+                Ou use o Pix Copia e Cola:
+              </span>
+              <div class="flex items-center gap-1.5 bg-white p-2 rounded-xl border border-brand-rose/20">
+                <input
+                  id="pix-copy-paste-input"
+                  type="text"
+                  readonly
+                  class="w-full bg-transparent text-[11px] font-mono text-brand-cocoaLight focus:outline-none"
+                />
+                <button
+                  type="button"
+                  id="copy-pix-btn"
+                  onclick="copyPixCode()"
+                  class="shrink-0 px-3 py-1.5 rounded-lg bg-brand-rose hover:bg-brand-roseDark text-white text-xs font-bold transition-colors"
+                >
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <!-- Aviso solicitando ao cliente o envio do comprovante via WhatsApp -->
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed text-left flex items-start gap-2">
+              <i class="fa-brands fa-whatsapp text-brand-whatsapp text-base mt-0.5 shrink-0"></i>
+              <span>
+                <strong>Importante:</strong> Após realizar o pagamento, por favor <strong>envie o comprovante via WhatsApp</strong> para confirmarmos seu pedido.
+              </span>
+            </div>
+
+            <!-- Checkbox de Confirmação de Pagamento Feito -->
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-brand-rose/25 cursor-pointer hover:border-brand-rose text-left transition-all">
+              <input
+                type="checkbox"
+                id="payment-done-checkbox"
+                class="w-4 h-4 accent-brand-rose rounded shrink-0"
+              />
+              <span class="text-xs font-bold text-brand-cocoa">
+                Já realizei o pagamento (avisar o produtor no pedido)
+              </span>
+            </label>
+          </div>
+
+          <!-- Observações Opcionais -->
+          <div>
+            <label
+              for="order-notes"
+              class="block text-xs font-bold text-brand-cocoa mb-1"
+            >
+              Observações
+              <span class="text-brand-cocoaLight font-normal">(opcional)</span>
+            </label>
+            <textarea
+              id="order-notes"
+              rows="2"
+              placeholder="Ex: Data e horário desejados, detalhes da decoração..."
+              class="w-full px-3.5 py-2 rounded-xl border border-brand-rose/20 bg-brand-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose focus:bg-white transition-all resize-none"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Rodapé Fixo da Gaveta com Resumo de Valores e Botão Finalizar -->
+      <div
+        id="cart-footer"
+        class="p-4 sm:p-5 border-t border-brand-rose/15 bg-brand-cream space-y-3 shrink-0 hidden"
+      >
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex justify-between text-brand-cocoaLight">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-brand-cocoaLight">
+            <span>Recebimento</span>
+            <span
+              id="summary-delivery"
+              class="text-xs font-medium text-brand-rose"
+              >Retirada no local</span
+            >
+          </div>
+          <div
+            class="flex justify-between text-sm sm:text-base font-extrabold text-brand-cocoa pt-1.5 border-t border-brand-rose/15"
+          >
+            <span>Total do Pedido</span>
+            <span id="summary-total" class="text-base sm:text-lg text-brand-rose"
+              >R$ 0,00</span
+            >
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          form="checkout-form"
+          class="w-full py-3.5 px-4 sm:px-5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-sm sm:text-base shadow-lg shadow-green-600/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
+        >
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Finalizar Pedido no WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Modal de Pré-visualização da Mensagem Gerada -->
+    <div
+      id="preview-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl border border-brand-rose/15"
+      >
+        <div
+          class="px-5 sm:px-6 py-4 bg-brand-rose text-white flex items-center justify-between shrink-0"
+        >
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-8 h-8 rounded-full bg-brand-whatsapp flex items-center justify-center text-white shrink-0"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </div>
+            <div>
+              <h3 id="modal-title" class="font-bold text-sm sm:text-base leading-tight">
+                Pedido Pronto para Envio
+              </h3>
+              <p class="text-[11px] text-white/80">
+                Pré-visualização da mensagem gerada para o WhatsApp
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="closePreviewModal()"
+            aria-label="Fechar pré-visualização"
+            class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-4 overflow-y-auto">
+          <p class="text-xs text-brand-cocoaLight leading-relaxed">
+            Confira o resumo do seu pedido abaixo. Ao clicar em
+            <strong>Abrir no WhatsApp Agora</strong>, a conversa será iniciada
+            com tudo preenchido (não esqueça de anexar o comprovante do Pix na conversa!):
+          </p>
+
+          <!-- Balão estilo WhatsApp -->
+          <div
+            class="bg-[#E7FFDB] border border-green-200 rounded-2xl p-3.5 sm:p-4 shadow-inner max-h-56 sm:max-h-64 overflow-y-auto"
+          >
+            <pre
+              id="whatsapp-message-preview"
+              class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-gray-800 leading-relaxed"
+            ></pre>
+          </div>
+
+          <!-- URL gerada -->
+          <div>
+            <span
+              class="block text-[11px] font-bold uppercase tracking-wider text-brand-cocoaLight mb-1"
+              >Link wa.me gerado:</span
+            >
+            <div
+              class="flex items-center gap-2 bg-brand-cream p-2 sm:p-2.5 rounded-xl border border-brand-rose/15"
+            >
+              <input
+                id="generated-url-input"
+                type="text"
+                readonly
+                class="w-full bg-transparent text-[11px] font-mono text-brand-cocoaLight focus:outline-none"
+              />
+              <button
+                type="button"
+                onclick="copyGeneratedMessage()"
+                id="copy-msg-btn"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-brand-blush text-brand-cocoa border border-brand-rose/20 text-xs font-bold transition-colors"
+              >
+                Copiar Texto
+              </button>
+            </div>
+          </div>
+
+          <!-- Botões de Ação do Modal -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="closePreviewModal()"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl border border-brand-rose/20 text-brand-cocoa font-semibold text-sm hover:bg-brand-cream transition-colors"
+            >
+              Voltar e Editar
+            </button>
+            <a
+              id="whatsapp-redirect-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full flex-1 py-3 px-5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-sm shadow-lg shadow-green-600/20 flex items-center justify-center gap-2 transition-all"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Abrir no WhatsApp Agora</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lógica JavaScript Completa e Integrada com Google Sheets -->
+    <script>
+      // =========================================================================
+      // 1. CONFIGURAÇÕES, PLANILHA GOOGLE SHEETS, GALERIAS E CARDÁPIOS
+      // =========================================================================
+      const CONFIG = {
+        whatsappNumber: "5585982097071",
+
+        // DADOS DO PIX PARA GERAÇÃO AUTOMÁTICA DO QR CODE (50% DE SINAL)
+        pixKey: "+5585982097071",
+        pixMerchantName: "DOCE AMOR", // Até 25 caracteres sem acentos
+        pixMerchantCity: "FORTALEZA", // Até 15 caracteres sem acentos
+
+        // BANCO DE DADOS GOOGLE SHEETS PUBLICADO EM CSV
+        googleSheetsCsvUrl:
+          "https://docs.google.com/spreadsheets/d/e/2PACX-1vSevYNAJgaV7ygTuL--XoPnj5IXYUZC4hhblu41TVTgMFvh_MJP-2tgsosoTT1zq9fIlBX3V40H6UOJ/pub?gid=0&single=true&output=csv",
+
+        storageKey: "doce_amor_cart_v11",
+        maxGalleryPhotosPerFolder: 25, // Busca automaticamente de 01 a 25 (e 1 a 25) em cada pasta
+      };
+
+      const LOGO_PATHS = [
+        "imagens/logo/LOGO DOCE AMOR.png",
+        "imagens/logo/logo.png",
+        "imagens/logo/logo.jpg",
+        "imagens/logo/01.png",
+        "imagens/logo/01.jpg",
+        "LOGO DOCE AMOR.png",
+      ];
+
+      // Pastas das galerias de cada categoria
+      const CATEGORY_GALLERY_CONFIG = {
+        "Brigadeiros Gourmet": {
+          folder: "imagens/brigadeirosgourmet",
+          subtitle: "Galeria Gourmet",
+        },
+        "Brigadeiros Tradicionais": {
+          folder: "imagens/brigadeirostradicionais",
+          subtitle: "Galeria Tradicionais",
+        },
+        Bolos: {
+          folder: "imagens/bolos",
+          subtitle: "Galeria Bolos",
+        },
+      };
+
+      // Listas base (atualizadas automaticamente quando sincronizadas com a planilha)
+      let activeGourmetFlavors = [
+        "Oreo",
+        "Ninho com Nutella",
+        "Ferrero Rocher",
+        "Confete",
+        "Churros",
+        "Baton Garoto",
+        "Limão",
+        "Maracujá",
+        "Chocolate Branco",
+        "Napolitano",
+        "Sensação",
+        "Ninho com Moranguinho",
+        "Surpresa de Uva",
+        "Café",
+        "Paçoquita",
+        "Café com Leite",
+        "Prestígio",
+        "Charge",
+        "Floresta Negra",
+      ];
+
+      let activeTraditionalFlavors = [
+        "Ninho",
+        "Brigadeiro",
+        "Beijinho",
+        "Casadinho",
+        "Moranguinho",
+        "Ovomaltine",
+      ];
+
+      let activeCakeModels = [
+        {
+          id: "aniversario-10",
+          type: "Bolo Aniversário",
+          slices: "10 fatias",
+          price: 110,
+        },
+        {
+          id: "aniversario-15",
+          type: "Bolo Aniversário",
+          slices: "15 fatias",
+          price: 130,
+        },
+        {
+          id: "aniversario-25",
+          type: "Bolo Aniversário",
+          slices: "25 fatias",
+          price: 180,
+        },
+        {
+          id: "aniversario-35",
+          type: "Bolo Aniversário",
+          slices: "35 fatias",
+          price: 270,
+        },
+        {
+          id: "vulcao-10",
+          type: "Bolo Vulcão",
+          slices: "10 fatias",
+          price: 40,
+        },
+        {
+          id: "vulcao-15",
+          type: "Bolo Vulcão",
+          slices: "15 fatias",
+          price: 50,
+        },
+        {
+          id: "vulcao-20",
+          type: "Bolo Vulcão",
+          slices: "20 fatias",
+          price: 65,
+        },
+      ];
+
+      let activeGourmetPackages = [
+        { label: "8 unidades", quantity: 8, price: 25 },
+        { label: "25 unidades", quantity: 25, price: 65 },
+        { label: "50 unidades", quantity: 50, price: 110 },
+        { label: "100 unidades (cento)", quantity: 100, price: 220 },
+      ];
+
+      let activeTraditionalPackages = [
+        { label: "8 unidades", quantity: 8, price: 25 },
+        { label: "25 unidades", quantity: 25, price: 65 },
+        { label: "50 unidades", quantity: 50, price: 85 },
+        { label: "100 unidades (cento)", quantity: 100, price: 170 },
+      ];
+
+      const CAKE_BATTERS = [
+        "Amanteigada",
+        "Chocolate",
+        "Red Velvet",
+        "Churros",
+      ];
+      const CAKE_FILLINGS = [
+        "Ninho",
+        "Brigadeiro",
+        "Crocante",
+        "Doce de leite",
+        "Limão siciliano",
+        "Paçoquinha",
+        "Maracujá",
+        "Moranguinho",
+        "Churros",
+        "Coco",
+        "Prestígio",
+      ];
+      const CAKE_ADDONS = [
+        { name: "Nutella", price: 5 },
+        { name: "Geleia de morango", price: 5 },
+        { name: "Abacaxi", price: 5 },
+        { name: "Goiabada", price: 5 },
+      ];
+
+      // Gera todas as combinações possíveis de nome e extensão (ex: 01.jpg, 01.jpeg, 01.png, 01.webp, 1.jpg...)
+      function getCandidateImagePaths(folder, number) {
+        const padded = String(number).padStart(2, "0");
+        const unpadded = String(number);
+        const names = padded === unpadded ? [padded] : [padded, unpadded];
+        const exts = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
+        const paths = [];
+        for (const name of names) {
+          for (const ext of exts) {
+            paths.push(`${folder}/${name}${ext}`);
+          }
+        }
+        return paths;
+      }
+
+      // Percorre automaticamente todas as combinações antes de remover o slide
+      function handleCarouselImgError(imgEl, categoryName, slideIndex) {
+        const folder = imgEl.dataset.folder;
+        const number = Number(imgEl.dataset.number);
+        const candidates = getCandidateImagePaths(folder, number);
+        const nextAttempt = Number(imgEl.dataset.attempt || 0) + 1;
+
+        if (nextAttempt < candidates.length) {
+          imgEl.dataset.attempt = nextAttempt;
+          imgEl.src = candidates[nextAttempt];
+          return;
+        }
+
+        const slideContainer = imgEl.closest(".carousel-slide-item");
+        const dotEl = document.querySelector(
+          `.carousel-dot[data-slide-idx="${slideIndex}"]`
+        );
+        const allSlides = document.querySelectorAll(".carousel-slide-item");
+
+        if (slideContainer && allSlides.length > 1) {
+          slideContainer.remove();
+          if (dotEl) dotEl.remove();
+
+          const remainingSlides = document.querySelectorAll(
+            ".carousel-slide-item"
+          );
+          const remainingDots = document.querySelectorAll(".carousel-dot");
+          remainingSlides.forEach((el, idx) => {
+            const counterBadge = el.querySelector(".carousel-counter-badge");
+            if (counterBadge) {
+              counterBadge.textContent = `${idx + 1} / ${remainingSlides.length}`;
+            }
+          });
+          remainingDots.forEach((dot, idx) => {
+            dot.setAttribute("onclick", `goToCarouselSlide(${idx})`);
+          });
+          if (currentCarouselSlide >= remainingSlides.length) {
+            goToCarouselSlide(0);
+          }
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = `https://placehold.co/600x800/FBECEF/8B261D?text=${encodeURIComponent(
+            categoryName + "\nDoce Amor"
+          )}`;
+        }
+      }
+
+      // Fallback para miniaturas na sacola
+      function handleProductThumbError(imgEl, folderPath) {
+        if (folderPath) {
+          const candidates = getCandidateImagePaths(folderPath, 1);
+          const nextAttempt = Number(imgEl.dataset.attempt || 0) + 1;
+          if (nextAttempt < candidates.length) {
+            imgEl.dataset.attempt = nextAttempt;
+            imgEl.src = candidates[nextAttempt];
+            return;
+          }
+        }
+
+        imgEl.onerror = null;
+        imgEl.src = "imagens/logo/LOGO DOCE AMOR.png";
+      }
+
+      function handleLogoFallback(imgEl) {
+        const attempt = Number(imgEl.dataset.attempt || 0) + 1;
+        if (attempt < LOGO_PATHS.length) {
+          imgEl.dataset.attempt = attempt;
+          imgEl.src = LOGO_PATHS[attempt];
+        } else {
+          imgEl.onerror = null;
+          imgEl.src =
+            "https://placehold.co/300x300/FBECEF/8B261D?text=Doce+Amor";
+        }
+      }
+
+      // =========================================================================
+      // 2. GALERIA CARROSSEL LATERAL COMPACTA E AJUSTADA AO QUADRO
+      // =========================================================================
+      let currentCarouselSlide = 0;
+      let carouselAutoPlayTimer = null;
+      let touchStartX = 0;
+
+      function buildCategoryCarouselHTML(category) {
+        const gallery = CATEGORY_GALLERY_CONFIG[category];
+        if (!gallery) return "";
+
+        const totalSlots = CONFIG.maxGalleryPhotosPerFolder;
+        const slides = Array.from({ length: totalSlots }, (_, idx) => {
+          const num = idx + 1;
+          const initialSrc = getCandidateImagePaths(gallery.folder, num)[0];
+          return {
+            src: initialSrc,
+            number: num,
+          };
+        });
+
+        const slidesHTML = slides
+          .map(
+            (slide, index) => `
+            <div
+              data-slide-idx="${index}"
+              class="carousel-slide-item w-full shrink-0 relative aspect-[3/4] bg-brand-blush/50 flex items-center justify-center overflow-hidden"
+            >
+              <img
+                src="${slide.src}"
+                alt="${gallery.subtitle}"
+                data-folder="${gallery.folder}"
+                data-number="${slide.number}"
+                data-attempt="0"
+                onerror="handleCarouselImgError(this, '${category}', ${index})"
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-x-0 top-0 p-2.5 flex items-center justify-between pointer-events-none">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-brand-rose/95 text-white text-[9px] font-bold uppercase tracking-wider shadow-xs">
+                  ${gallery.subtitle}
+                </span>
+                <span class="carousel-counter-badge text-white text-[10px] font-bold bg-black/55 backdrop-blur-xs px-2 py-0.5 rounded-full">
+                  ${index + 1} / ${slides.length}
+                </span>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        const dotsHTML = slides
+          .map(
+            (_, idx) => `
+            <button
+              type="button"
+              data-slide-idx="${idx}"
+              onclick="goToCarouselSlide(${idx})"
+              aria-label="Ir para foto ${idx + 1}"
+              class="carousel-dot h-1.5 rounded-full transition-all ${
+                idx === 0
+                  ? "w-4 bg-brand-rose"
+                  : "w-1.5 bg-brand-rose/30 hover:bg-brand-rose/60"
+              }"
+            ></button>
+          `
+          )
+          .join("");
+
+        return `
+          <div class="w-full max-w-[260px] sm:max-w-[280px] lg:max-w-full mx-auto">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-rose flex items-center gap-1.5">
+                <i class="fa-regular fa-images"></i> Fotos reais
+              </span>
+              <span class="text-[11px] text-brand-cocoaLight">Deslize para ver</span>
+            </div>
+
+            <div
+              ontouchstart="handleCarouselTouchStart(event)"
+              ontouchend="handleCarouselTouchEnd(event)"
+              class="relative rounded-2xl overflow-hidden border border-brand-rose/20 bg-brand-blush/40 shadow-md group select-none"
+            >
+              <div
+                id="category-carousel-track"
+                class="flex transition-transform duration-500 ease-out"
+                style="transform: translateX(0%);"
+              >
+                ${slidesHTML}
+              </div>
+
+              <!-- Botão Anterior -->
+              <button
+                type="button"
+                onclick="moveCategoryCarousel(-1)"
+                aria-label="Foto anterior"
+                class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-brand-cocoa shadow-md flex items-center justify-center transition-all active:scale-95"
+              >
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+              </button>
+
+              <!-- Botão Próximo -->
+              <button
+                type="button"
+                onclick="moveCategoryCarousel(1)"
+                aria-label="Próxima foto"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-brand-cocoa shadow-md flex items-center justify-center transition-all active:scale-95"
+              >
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+
+              <!-- Indicadores (Bolinhas) -->
+              <div class="bg-white/95 py-2 px-2.5 flex flex-wrap items-center justify-center gap-1 border-t border-brand-rose/10">
+                ${dotsHTML}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function handleCarouselTouchStart(event) {
+        touchStartX = event.changedTouches[0].screenX;
+      }
+
+      function handleCarouselTouchEnd(event) {
+        const touchEndX = event.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 40) {
+          moveCategoryCarousel(diff > 0 ? 1 : -1);
+        }
+      }
+
+      function goToCarouselSlide(index) {
+        const remainingSlides = document.querySelectorAll(".carousel-slide-item");
+        if (remainingSlides.length === 0) return;
+
+        currentCarouselSlide =
+          (index + remainingSlides.length) % remainingSlides.length;
+        const track = document.getElementById("category-carousel-track");
+        if (track) {
+          track.style.transform = `translateX(-${currentCarouselSlide * 100}%)`;
+        }
+
+        document.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+          if (idx === currentCarouselSlide) {
+            dot.className =
+              "carousel-dot h-1.5 w-4 rounded-full bg-brand-rose transition-all";
+          } else {
+            dot.className =
+              "carousel-dot h-1.5 w-1.5 rounded-full bg-brand-rose/30 hover:bg-brand-rose/60 transition-all";
+          }
+        });
+      }
+
+      function moveCategoryCarousel(step) {
+        goToCarouselSlide(currentCarouselSlide + step);
+        restartCarouselAutoPlay();
+      }
+
+      function restartCarouselAutoPlay() {
+        clearInterval(carouselAutoPlayTimer);
+        carouselAutoPlayTimer = setInterval(() => {
+          const track = document.getElementById("category-carousel-track");
+          if (track) {
+            goToCarouselSlide(currentCarouselSlide + 1);
+          }
+        }, 4500);
+      }
+
+      // =========================================================================
+      // 3. GERADOR DE PAYLOAD PIX (PADRÃO BANCO CENTRAL EMV / BR CODE)
+      // =========================================================================
+      function formatEMVField(id, value) {
+        const len = String(value.length).padStart(2, "0");
+        return `${id}${len}${value}`;
+      }
+
+      function computeCRC16(payload) {
+        let crc = 0xffff;
+        for (let i = 0; i < payload.length; i++) {
+          crc ^= payload.charCodeAt(i) << 8;
+          for (let j = 0; j < 8; j++) {
+            if ((crc & 0x8000) !== 0) {
+              crc = ((crc << 1) ^ 0x1021) & 0xffff;
+            } else {
+              crc = (crc << 1) & 0xffff;
+            }
+          }
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+      }
+
+      function generatePixPayload(amount) {
+        const cleanName = CONFIG.pixMerchantName
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .substring(0, 25)
+          .toUpperCase();
+        const cleanCity = CONFIG.pixMerchantCity
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .substring(0, 15)
+          .toUpperCase();
+
+        const gui = formatEMVField("00", "br.gov.bcb.pix");
+        const key = formatEMVField("01", CONFIG.pixKey.trim());
+        const merchantAccountInfo = formatEMVField("26", gui + key);
+
+        const payloadFormat = formatEMVField("00", "01");
+        const merchantCategory = formatEMVField("52", "0000");
+        const currency = formatEMVField("53", "986");
+        const transactionAmount = formatEMVField("54", amount.toFixed(2));
+        const countryCode = formatEMVField("58", "BR");
+        const merchantName = formatEMVField("59", cleanName);
+        const merchantCity = formatEMVField("60", cleanCity);
+        const txId = formatEMVField("05", "DOCEAMOR50");
+        const additionalData = formatEMVField("62", txId);
+
+        const payloadWithoutCRC =
+          payloadFormat +
+          merchantAccountInfo +
+          merchantCategory +
+          currency +
+          transactionAmount +
+          countryCode +
+          merchantName +
+          merchantCity +
+          additionalData +
+          "6304";
+
+        const crc = computeCRC16(payloadWithoutCRC);
+        return payloadWithoutCRC + crc;
+      }
+
+      function updatePixQrCode() {
+        const pixBox = document.getElementById("pix-qrcode-box");
+        if (!pixBox) return;
+
+        if (paymentType !== "pix" || cart.length === 0) {
+          pixBox.classList.add("hidden");
+          return;
+        }
+
+        const totalAmount = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        const halfAmount = totalAmount * 0.5;
+
+        document.getElementById("pix-deposit-value").textContent =
+          formatBRL(halfAmount);
+
+        const pixPayload = generatePixPayload(halfAmount);
+        document.getElementById("pix-copy-paste-input").value = pixPayload;
+
+        const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(
+          pixPayload
+        )}`;
+        document.getElementById("pix-qr-image").src = qrImageUrl;
+
+        pixBox.classList.remove("hidden");
+      }
+
+      function setPaymentType(type) {
+        paymentType = type;
+        const btnPix = document.getElementById("btn-pay-pix");
+        const btnOther = document.getElementById("btn-pay-other");
+        const otherInfoBox = document.getElementById("other-payment-info-box");
+
+        if (type === "pix") {
+          btnPix.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-brand-cocoa shadow-xs transition-all";
+          btnPix.querySelector("i").classList.add("text-brand-rose");
+
+          btnOther.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-brand-cocoaLight hover:text-brand-cocoa transition-all";
+          btnOther.querySelector("i").classList.remove("text-brand-whatsapp");
+
+          otherInfoBox.classList.add("hidden");
+          updatePixQrCode();
+        } else {
+          btnOther.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-brand-cocoa shadow-xs transition-all";
+          btnOther.querySelector("i").classList.add("text-brand-whatsapp");
+
+          btnPix.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-brand-cocoaLight hover:text-brand-cocoa transition-all";
+          btnPix.querySelector("i").classList.remove("text-brand-rose");
+
+          otherInfoBox.classList.remove("hidden");
+          updatePixQrCode();
+        }
+      }
+
+      function copyPixCode() {
+        const input = document.getElementById("pix-copy-paste-input");
+        input.select();
+        input.setSelectionRange(0, 99999);
+        navigator.clipboard?.writeText(input.value).catch(() => {
+          document.execCommand("copy");
+        });
+
+        const btn = document.getElementById("copy-pix-btn");
+        const original = btn.textContent;
+        btn.textContent = "Copiado!";
+        showToast("Código Pix Copia e Cola copiado!");
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      }
+
+      // =========================================================================
+      // 4. PRODUTOS DE FALLBACK E CATEGORIAS
+      // =========================================================================
+      const FALLBACK_PRODUCTS = [
+        ...activeGourmetFlavors.map((flavor, i) => ({
+          id: `gourmet-${i + 1}`,
+          name: flavor,
+          category: "Brigadeiros Gourmet",
+          price: 25,
+          description:
+            "Brigadeiro gourmet artesanal. Escolha a quantidade desejada.",
+          image: "imagens/brigadeirosgourmet/01.jpg",
+          badge: "",
+          active: true,
+        })),
+        ...activeTraditionalFlavors.map((flavor, i) => ({
+          id: `tradicional-${i + 1}`,
+          name: flavor,
+          category: "Brigadeiros Tradicionais",
+          price: 25,
+          description:
+            "Brigadeiro tradicional preparado com carinho. Escolha a quantidade.",
+          image: "imagens/brigadeirostradicionais/01.jpg",
+          badge: "",
+          active: true,
+        })),
+      ];
+
+      let categoryOrder = [
+        "Brigadeiros Gourmet",
+        "Brigadeiros Tradicionais",
+        "Bolos",
+      ];
+
+      // =========================================================================
+      // 5. ESTADO DA APLICAÇÃO
+      // =========================================================================
+      let products = [];
+      let cart = [];
+      let activeCategory = "Brigadeiros Gourmet";
+      let deliveryType = "retirada"; // 'retirada' | 'uber'
+      let paymentType = "pix"; // 'pix' | 'outro'
+      let toastTimeout = null;
+
+      // =========================================================================
+      // 6. INTEGRAÇÃO COM GOOGLE SHEETS (PARSER CSV + SINCRONIZAÇÃO DINÂMICA)
+      // =========================================================================
+      function parseCSV(csvText) {
+        const rows = [];
+        let currentRow = [];
+        let currentField = "";
+        let insideQuotes = false;
+
+        for (let i = 0; i < csvText.length; i++) {
+          const char = csvText[i];
+          const nextChar = csvText[i + 1];
+
+          if (char === '"') {
+            if (insideQuotes && nextChar === '"') {
+              currentField += '"';
+              i++;
+            } else {
+              insideQuotes = !insideQuotes;
+            }
+          } else if (char === "," && !insideQuotes) {
+            currentRow.push(currentField.trim());
+            currentField = "";
+          } else if (
+            (char === "\n" || (char === "\r" && nextChar === "\n")) &&
+            !insideQuotes
+          ) {
+            if (char === "\r") i++;
+            currentRow.push(currentField.trim());
+            if (currentRow.some((cell) => cell !== "")) {
+              rows.push(currentRow);
+            }
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += char;
+          }
+        }
+
+        if (currentField !== "" || currentRow.length > 0) {
+          currentRow.push(currentField.trim());
+          if (currentRow.some((cell) => cell !== "")) {
+            rows.push(currentRow);
+          }
+        }
+
+        return rows;
+      }
+
+      // Sincroniza sabores, valores dos pacotes, bolos e categorias extras vindos da planilha
+      function syncCatalogFromSpreadsheet(sheetProducts) {
+        // 1. Brigadeiros Gourmet vindos da planilha
+        const sheetGourmet = sheetProducts.filter(
+          (p) => p.category.toLowerCase() === "brigadeiros gourmet"
+        );
+        if (sheetGourmet.length > 0) {
+          activeGourmetFlavors = sheetGourmet.map((p) => p.name);
+          const basePrice = sheetGourmet[0].price;
+          if (basePrice > 0) {
+            activeGourmetPackages[0].price = basePrice;
+          }
+        }
+
+        // 2. Brigadeiros Tradicionais vindos da planilha
+        const sheetTraditional = sheetProducts.filter(
+          (p) => p.category.toLowerCase() === "brigadeiros tradicionais"
+        );
+        if (sheetTraditional.length > 0) {
+          activeTraditionalFlavors = sheetTraditional.map((p) => p.name);
+          const basePrice = sheetTraditional[0].price;
+          if (basePrice > 0) {
+            activeTraditionalPackages[0].price = basePrice;
+          }
+        }
+
+        // 3. Bolos vindos da planilha (permite editar preços e pausar tamanhos)
+        const sheetCakes = sheetProducts.filter(
+          (p) => p.category.toLowerCase() === "bolos"
+        );
+        if (sheetCakes.length > 0) {
+          activeCakeModels = sheetCakes.map((p, idx) => {
+            const isVulcao =
+              p.name.toLowerCase().includes("vulcão") ||
+              p.name.toLowerCase().includes("vulcao");
+            const type = isVulcao ? "Bolo Vulcão" : "Bolo Aniversário";
+            const matchSlices = p.name.match(/\(([^)]+)\)/);
+            const slices = matchSlices
+              ? matchSlices[1]
+              : p.name.replace(/bolo\s*(aniversário|vulcão|vulcao)/i, "").trim() ||
+                p.name;
+
+            return {
+              id: p.id || `bolo-${idx + 1}`,
+              type,
+              slices,
+              price: p.price,
+            };
+          });
+        }
+
+        // 4. Descobre categorias extras criadas na planilha (ex: "Tortas", "Kits Festa")
+        const baseCategories = [
+          "Brigadeiros Gourmet",
+          "Brigadeiros Tradicionais",
+          "Bolos",
+        ];
+        const extraCategories = [];
+        sheetProducts.forEach((p) => {
+          const exists = baseCategories.some(
+            (b) => b.toLowerCase() === p.category.toLowerCase()
+          );
+          if (!exists && !extraCategories.includes(p.category)) {
+            extraCategories.push(p.category);
+          }
+        });
+        categoryOrder = [...baseCategories, ...extraCategories];
+      }
+
+      async function loadProducts() {
+        const loadingEl = document.getElementById("products-loading");
+        const sourceBadge = document.getElementById("data-source-badge");
+
+        if (!CONFIG.googleSheetsCsvUrl) {
+          products = FALLBACK_PRODUCTS.filter((p) => p.active);
+          sourceBadge.textContent = "Catálogo Oficial";
+          sourceBadge.classList.remove("hidden");
+          renderCategoryTabs();
+          renderProductsGrid();
+          return;
+        }
+
+        loadingEl.classList.remove("hidden");
+
+        try {
+          const separator = CONFIG.googleSheetsCsvUrl.includes("?") ? "&" : "?";
+          const response = await fetch(
+            `${CONFIG.googleSheetsCsvUrl}${separator}_t=${Date.now()}`
+          );
+          if (!response.ok)
+            throw new Error("Falha ao baixar CSV do Google Sheets");
+
+          const csvText = await response.text();
+          const rows = parseCSV(csvText);
+
+          if (rows.length < 2)
+            throw new Error("Planilha vazia ou sem linhas de produtos");
+
+          const headers = rows[0].map((h) =>
+            h
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .trim()
+          );
+
+          const parsedProducts = rows
+            .slice(1)
+            .map((row, index) => {
+              const getCol = (names) => {
+                const idx = headers.findIndex((h) => names.includes(h));
+                return idx !== -1 && row[idx] !== undefined ? row[idx] : "";
+              };
+
+              const rawPrice = getCol(["preco", "price", "valor"])
+                .replace(/[R$\s]/g, "")
+                .replace(",", ".");
+
+              const activeRaw = getCol([
+                "ativo",
+                "active",
+                "disponivel",
+              ]).toLowerCase();
+              const isActive =
+                activeRaw === "" ||
+                ["sim", "true", "1", "s", "yes"].includes(activeRaw);
+
+              return {
+                id: getCol(["id", "codigo"]) || `prod-${index + 1}`,
+                name:
+                  getCol(["nome", "name", "produto"]) || `Produto ${index + 1}`,
+                category: getCol(["categoria", "category"]) || "Geral",
+                price: parseFloat(rawPrice) || 0,
+                description:
+                  getCol(["descricao", "description", "detalhes"]) || "",
+                image:
+                  getCol(["imagem", "image", "foto", "url"]) ||
+                  "imagens/logo/LOGO DOCE AMOR.png",
+                badge: getCol(["selo", "badge", "destaque"]) || "",
+                active: isActive,
+              };
+            })
+            .filter((p) => p.active && p.name && p.price > 0);
+
+          if (parsedProducts.length > 0) {
+            products = parsedProducts;
+            syncCatalogFromSpreadsheet(parsedProducts);
+            sourceBadge.innerHTML =
+              '<i class="fa-solid fa-rotate mr-1"></i>Sincronizado com Planilha';
+            sourceBadge.classList.remove("hidden");
+          } else {
+            products = FALLBACK_PRODUCTS;
+            sourceBadge.textContent = "Catálogo Local";
+            sourceBadge.classList.remove("hidden");
+          }
+        } catch (error) {
+          console.error(
+            "Erro ao carregar Google Sheets, usando fallback:",
+            error
+          );
+          products = FALLBACK_PRODUCTS.filter((p) => p.active);
+          sourceBadge.textContent = "Catálogo Local";
+          sourceBadge.classList.remove("hidden");
+        } finally {
+          loadingEl.classList.add("hidden");
+          renderCategoryTabs();
+          renderProductsGrid();
+        }
+      }
+
+      // =========================================================================
+      // 7. PERSISTÊNCIA DO CARRINHO NO LOCALSTORAGE
+      // =========================================================================
+      function loadCartFromStorage() {
+        try {
+          const saved = localStorage.getItem(CONFIG.storageKey);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+              cart = parsed;
+            }
+          }
+        } catch (err) {
+          console.error("Erro ao ler carrinho do localStorage:", err);
+          cart = [];
+        }
+      }
+
+      function saveCartToStorage() {
+        try {
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(cart));
+        } catch (err) {
+          console.error("Erro ao salvar carrinho no localStorage:", err);
+        }
+      }
+
+      function formatBRL(value) {
+        return value.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+      }
+
+      // =========================================================================
+      // 8. NAVEGAÇÃO ENTRE INÍCIO E MINHA HISTÓRIA
+      // =========================================================================
+      function renderCategoryTabs() {
+        const tabsContainer = document.getElementById("category-tabs");
+        if (!categoryOrder.includes(activeCategory))
+          activeCategory = categoryOrder[0];
+        tabsContainer.innerHTML = categoryOrder
+          .map((cat) => {
+            const selected = cat === activeCategory;
+            const classes = selected
+              ? "category-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-rose text-white shadow-sm text-center"
+              : "category-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-cocoaLight hover:bg-brand-blush border border-brand-rose/15 text-center";
+            return `<button data-category="${cat}" onclick="filterProducts('${cat}')" class="${classes}">${cat}</button>`;
+          })
+          .join("");
+      }
+
+      function filterProducts(category) {
+        activeCategory = category;
+        currentCarouselSlide = 0;
+        showCatalog(null, false);
+        renderCategoryTabs();
+        renderProductsGrid();
+      }
+
+      function showStory() {
+        document.getElementById("home-view").classList.add("hidden");
+        document.getElementById("story-screen").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showCatalog(event, scrollTop = true) {
+        if (event && scrollTop) event.preventDefault();
+        document.getElementById("story-screen").classList.add("hidden");
+        document.getElementById("home-view").classList.remove("hidden");
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // =========================================================================
+      // 9. RENDERIZAÇÃO DO CATÁLOGO (CARROSSEL LATERAL + SELEÇÃO DE SABORES / BOLOS / EXTRAS)
+      // =========================================================================
+      function updateCakeTotalPreview() {
+        const selectedModelIndex = Number(
+          document.querySelector('input[name="cake-model"]:checked')?.value || 0
+        );
+        const basePrice = activeCakeModels[selectedModelIndex]?.price || 0;
+        const selectedAddons = [
+          ...document.querySelectorAll(".cake-addon-choice:checked"),
+        ];
+        const addonsTotal = selectedAddons.reduce(
+          (sum, el) => sum + (CAKE_ADDONS[Number(el.value)]?.price || 0),
+          0
+        );
+        const total = basePrice + addonsTotal;
+        const previewEl = document.getElementById("cake-live-total");
+        if (previewEl) previewEl.textContent = formatBRL(total);
+      }
+
+      function renderProductsGrid() {
+        const grid = document.getElementById("products-grid");
+        const filtered = products.filter((p) => p.category === activeCategory);
+        currentCarouselSlide = 0;
+
+        if (activeCategory === "Bolos") {
+          const carouselHTML = buildCategoryCarouselHTML("Bolos");
+          const anniversaryModels = activeCakeModels
+            .map((m, idx) => ({ ...m, idx }))
+            .filter((m) => m.type === "Bolo Aniversário");
+          const volcanoModels = activeCakeModels
+            .map((m, idx) => ({ ...m, idx }))
+            .filter((m) => m.type === "Bolo Vulcão");
+
+          const firstCheckedIdx =
+            anniversaryModels[0]?.idx ?? volcanoModels[0]?.idx ?? 0;
+
+          const renderModelGroup = (list) =>
+            list
+              .map(
+                (item) =>
+                  `<label class="flex items-center gap-2.5 sm:gap-3 rounded-xl border border-brand-rose/15 bg-white p-3 cursor-pointer hover:border-brand-rose">
+                    <input type="radio" name="cake-model" value="${
+                      item.idx
+                    }" ${
+                    item.idx === firstCheckedIdx ? "checked" : ""
+                  } onchange="updateCakeTotalPreview()" class="accent-brand-rose shrink-0">
+                    <span class="flex-1 text-xs sm:text-sm font-semibold text-brand-cocoa">${
+                      item.slices
+                    }</span>
+                    <strong class="text-xs sm:text-sm text-brand-rose shrink-0">${formatBRL(
+                      item.price
+                    )}</strong>
+                  </label>`
+              )
+              .join("");
+
+          const batterOptions = CAKE_BATTERS.map(
+            (batter, i) =>
+              `<label class="flex items-center gap-2 rounded-xl border border-brand-rose/15 bg-white p-3 text-xs sm:text-sm text-brand-cocoa cursor-pointer hover:border-brand-rose">
+                <input type="radio" name="cake-batter" value="${i}" ${
+                i === 0 ? "checked" : ""
+              } class="accent-brand-rose shrink-0">
+                <span class="font-medium">${batter}</span>
+              </label>`
+          ).join("");
+
+          const fillingOptions = CAKE_FILLINGS.map(
+            (filling, i) =>
+              `<label class="flex items-center gap-2 rounded-xl border border-brand-rose/15 bg-white p-3 text-xs sm:text-sm text-brand-cocoa cursor-pointer hover:border-brand-rose">
+                <input type="checkbox" class="cake-filling-choice accent-brand-rose shrink-0" value="${i}">
+                <span class="leading-snug">${filling}</span>
+              </label>`
+          ).join("");
+
+          const addonOptions = CAKE_ADDONS.map(
+            (addon, i) =>
+              `<label class="flex items-center justify-between gap-2 rounded-xl border border-brand-rose/15 bg-white p-3 text-xs sm:text-sm text-brand-cocoa cursor-pointer hover:border-brand-rose">
+                <span class="flex items-center gap-2 min-w-0">
+                  <input type="checkbox" class="cake-addon-choice accent-brand-rose shrink-0" value="${i}" onchange="updateCakeTotalPreview()">
+                  <span class="truncate">${addon.name}</span>
+                </span>
+                <strong class="text-xs text-brand-rose shrink-0">+ ${formatBRL(
+                  addon.price
+                )}</strong>
+              </label>`
+          ).join("");
+
+          grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white rounded-3xl border border-brand-rose/15 p-4 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <!-- Coluna Principal: Montagem do Bolo -->
+              <div class="lg:col-span-8 xl:col-span-9 space-y-6 order-2 lg:order-1">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-cocoa mb-1">Monte seu bolo sob encomenda</h3>
+                  <p class="text-xs sm:text-sm text-brand-cocoaLight">Escolha o modelo e tamanho, a massa, até <strong>2 recheios</strong> e os adicionais desejados para adicionar à sacola.</p>
+                </div>
+
+                <div class="rounded-xl bg-brand-blush/70 px-3.5 sm:px-4 py-3 text-xs sm:text-sm text-brand-cocoaLight space-y-1">
+                  <p><strong class="text-brand-cocoa">Atenção aos prazos e extras:</strong> Prazo mínimo de <strong>48h</strong> para encomendas.</p>
+                  <p>• Decoração personalizada, placas, topos e bolos temáticos: valores sob consulta via WhatsApp.</p>
+                </div>
+
+                <!-- 1. Tipo e Tamanho -->
+                <section class="space-y-3">
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-brand-cocoa">1. Escolha o tipo e tamanho do bolo</h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    ${
+                      anniversaryModels.length > 0
+                        ? `<div class="rounded-2xl bg-brand-cream p-3.5 sm:p-4 border border-brand-rose/15 space-y-2.5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-rose">Bolo Aniversário</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              ${renderModelGroup(anniversaryModels)}
+                            </div>
+                          </div>`
+                        : ""
+                    }
+                    ${
+                      volcanoModels.length > 0
+                        ? `<div class="rounded-2xl bg-brand-cream p-3.5 sm:p-4 border border-brand-rose/15 space-y-2.5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-rose">Bolo Vulcão</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              ${renderModelGroup(volcanoModels)}
+                            </div>
+                          </div>`
+                        : ""
+                    }
+                  </div>
+                </section>
+
+                <!-- 2. Massa -->
+                <section class="space-y-3">
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-brand-cocoa">2. Escolha a massa</h4>
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    ${batterOptions}
+                  </div>
+                </section>
+
+                <!-- 3. Recheios -->
+                <section class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <h4 class="font-serif text-base sm:text-lg font-bold text-brand-cocoa">3. Escolha os recheios (até 2 sabores)</h4>
+                    <span id="cake-filling-counter" class="text-xs font-semibold text-brand-rose">0 de 2 recheios selecionados</span>
+                  </div>
+                  <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                    ${fillingOptions}
+                  </div>
+                </section>
+
+                <!-- 4. Adicionais por camada -->
+                <section class="space-y-3">
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-brand-cocoa">4. Adicionais por camada <span class="text-xs font-normal text-brand-cocoaLight block sm:inline">(opcional — R$ 5,00 cada)</span></h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+                    ${addonOptions}
+                  </div>
+                </section>
+
+                <!-- 5. Tema ou detalhes -->
+                <section class="space-y-2">
+                  <label for="cake-theme-input" class="block font-serif text-base sm:text-lg font-bold text-brand-cocoa">
+                    5. Tema ou detalhes da decoração <span class="text-xs font-sans font-normal text-brand-cocoaLight">(opcional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="cake-theme-input"
+                    placeholder="Ex: Tema floral rosa, escrever 'Parabéns Ana'..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-brand-rose/20 bg-brand-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose focus:bg-white transition-all"
+                  />
+                </section>
+
+                <!-- Barra de Resumo e Botão Adicionar -->
+                <div class="pt-4 border-t border-brand-rose/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="text-xs text-brand-cocoaLight block">Valor estimado do bolo</span>
+                    <strong id="cake-live-total" class="text-2xl font-extrabold text-brand-rose">${formatBRL(
+                      activeCakeModels[firstCheckedIdx]?.price || 0
+                    )}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addSelectedCake()"
+                    class="w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-brand-rose text-white hover:bg-brand-roseDark font-bold text-sm shadow-md shadow-brand-rose/20 transition-all"
+                  >
+                    <i class="fa-solid fa-plus mr-2"></i>Adicionar bolo à sacola
+                  </button>
+                </div>
+              </div>
+
+              <!-- Coluna Lateral: Carrossel Compacto -->
+              <aside class="lg:col-span-4 xl:col-span-3 order-1 lg:order-2 lg:sticky lg:top-24">
+                ${carouselHTML}
+              </aside>
+            </div>
+          </div>`;
+
+          grid.querySelectorAll(".cake-filling-choice").forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+              const checked = grid.querySelectorAll(
+                ".cake-filling-choice:checked"
+              );
+              if (checked.length > 2) {
+                checkbox.checked = false;
+                showToast("Você pode escolher no máximo 2 recheios por bolo.");
+              }
+              const count = grid.querySelectorAll(
+                ".cake-filling-choice:checked"
+              ).length;
+              const counter = grid.querySelector("#cake-filling-counter");
+              if (counter)
+                counter.textContent = `${count} de 2 recheios selecionados`;
+            });
+          });
+          restartCarouselAutoPlay();
+          return;
+        }
+
+        if (
+          activeCategory === "Brigadeiros Gourmet" ||
+          activeCategory === "Brigadeiros Tradicionais"
+        ) {
+          const carouselHTML = buildCategoryCarouselHTML(activeCategory);
+          const flavors =
+            activeCategory === "Brigadeiros Gourmet"
+              ? activeGourmetFlavors
+              : activeTraditionalFlavors;
+          const packages =
+            activeCategory === "Brigadeiros Gourmet"
+              ? activeGourmetPackages
+              : activeTraditionalPackages;
+
+          const packageOptions = packages
+            .map(
+              (item, i) =>
+                `<label class="flex items-center gap-2.5 rounded-xl border border-brand-rose/15 bg-white p-3 cursor-pointer hover:border-brand-rose"><input type="radio" name="flavor-package" value="${i}" ${
+                  i === 0 ? "checked" : ""
+                } class="accent-brand-rose shrink-0"><span class="flex-1 text-xs sm:text-sm font-semibold text-brand-cocoa">${
+                  item.label
+                }</span><strong class="text-xs sm:text-sm text-brand-rose shrink-0">${formatBRL(
+                  item.price
+                )}</strong></label>`
+            )
+            .join("");
+          const flavorOptions = flavors
+            .map(
+              (flavor, i) =>
+                `<label class="flex items-center gap-2 rounded-xl border border-brand-rose/15 bg-white p-2.5 sm:p-3 text-xs sm:text-sm text-brand-cocoa cursor-pointer hover:border-brand-rose"><input type="checkbox" class="flavor-choice accent-brand-rose shrink-0" value="${i}"><span class="leading-snug">${flavor}</span></label>`
+            )
+            .join("");
+          const personalization =
+            activeCategory === "Brigadeiros Gourmet"
+              ? `<div class="rounded-xl bg-brand-blush/70 px-3.5 sm:px-4 py-3 text-xs sm:text-sm text-brand-cocoaLight"><strong class="text-brand-cocoa">Personalização:</strong> Personalização com apliques de pasta americana ou carimbos do tema da sua festa. Consulte disponibilidade e prazos para produção.</div>`
+              : "";
+
+          grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white rounded-3xl border border-brand-rose/15 p-4 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <!-- Coluna Principal: Seleção de Sabores -->
+              <div class="lg:col-span-8 xl:col-span-9 space-y-6 order-2 lg:order-1">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-cocoa mb-1.5">Escolha seus sabores</h3>
+                  <p class="text-xs sm:text-sm text-brand-cocoaLight">Marque até <strong>4 sabores</strong> nesta categoria e, em seguida, selecione a quantidade desejada para o pacote escolhido.</p>
+                  <p id="flavor-limit-counter" class="text-xs font-semibold text-brand-rose mt-2">0 de 4 sabores selecionados</p>
+                </div>
+                ${personalization}
+                <section>
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-brand-cocoa mb-3">1. Sabores disponíveis</h4>
+                  <div class="grid grid-cols-2 md:grid-cols-3 gap-2">${flavorOptions}</div>
+                </section>
+                <section>
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-brand-cocoa mb-3">2. Quantidade e valores</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${packageOptions}</div>
+                </section>
+                <button type="button" onclick="addSelectedFlavors()" class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-brand-rose text-white hover:bg-brand-roseDark font-bold text-sm shadow-md shadow-brand-rose/20">
+                  <i class="fa-solid fa-plus mr-2"></i>Adicionar sabores à sacola
+                </button>
+              </div>
+
+              <!-- Coluna Lateral: Carrossel Compacto -->
+              <aside class="lg:col-span-4 xl:col-span-3 order-1 lg:order-2 lg:sticky lg:top-24">
+                ${carouselHTML}
+              </aside>
+            </div>
+          </div>`;
+
+          grid.querySelectorAll(".flavor-choice").forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+              const checked = grid.querySelectorAll(".flavor-choice:checked");
+              if (checked.length > 4) {
+                checkbox.checked = false;
+                showToast(
+                  "Você pode escolher no máximo 4 sabores por categoria."
+                );
+              }
+              const count = grid.querySelectorAll(
+                ".flavor-choice:checked"
+              ).length;
+              const counter = grid.querySelector("#flavor-limit-counter");
+              if (counter)
+                counter.textContent = `${count} de 4 sabores selecionados`;
+            });
+          });
+          restartCarouselAutoPlay();
+          return;
+        }
+
+        // Renderização para categorias extras cadastradas na planilha
+        grid.innerHTML = filtered
+          .map((product) => {
+            const badgeHtml = product.badge
+              ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-rose text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">${product.badge}</span>`
+              : "";
+            return `<article data-product-id="${product.id}" class="bg-white rounded-3xl overflow-hidden border border-brand-rose/15 shadow-sm hover:shadow-xl transition-all flex flex-col">
+              <div class="relative aspect-[4/3] overflow-hidden bg-brand-blush">
+                <img src="${product.image}" onerror="handleLogoFallback(this)" alt="${product.name}" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-brand-cocoa">${product.category}</span>
+                ${badgeHtml}
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-brand-cocoa">${product.name}</h3>
+                  <p class="text-xs text-brand-cocoaLight mt-1.5 leading-relaxed">${product.description}</p>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between pt-2 border-t border-brand-rose/10">
+                    <span class="text-xs text-brand-cocoaLight">Valor</span>
+                    <strong class="text-lg font-extrabold text-brand-rose">${formatBRL(product.price)}</strong>
+                  </div>
+                  <button type="button" onclick="addDirectProductToCart('${product.id}')" class="w-full py-3 px-4 rounded-2xl bg-brand-rose text-white hover:bg-brand-roseDark font-bold text-sm transition-colors">
+                    <i class="fa-solid fa-plus mr-2"></i>Adicionar à sacola
+                  </button>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      // =========================================================================
+      // 10. GERENCIAMENTO DO CARRINHO
+      // =========================================================================
+      function addDirectProductToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+        const existing = cart.find((item) => item.id === product.id);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            category: product.category,
+            price: product.price,
+            image: product.image || "imagens/logo/LOGO DOCE AMOR.png",
+            quantity: 1,
+          });
+        }
+        saveCartToStorage();
+        updateCartUI();
+        showToast(`"${product.name}" adicionado à sacola!`);
+      }
+
+      function addSelectedCake() {
+        const fillingCheckboxes = [
+          ...document.querySelectorAll(".cake-filling-choice:checked"),
+        ];
+        if (fillingCheckboxes.length === 0) {
+          showToast("Selecione pelo menos 1 recheio para o seu bolo.");
+          return;
+        }
+        if (fillingCheckboxes.length > 2) {
+          showToast("Você pode escolher no máximo 2 recheios por bolo.");
+          return;
+        }
+
+        const modelIndex = Number(
+          document.querySelector('input[name="cake-model"]:checked')?.value || 0
+        );
+        const chosenModel = activeCakeModels[modelIndex];
+
+        const batterIndex = Number(
+          document.querySelector('input[name="cake-batter"]:checked')?.value || 0
+        );
+        const chosenBatter = CAKE_BATTERS[batterIndex];
+
+        const selectedFillings = fillingCheckboxes.map(
+          (cb) => CAKE_FILLINGS[Number(cb.value)]
+        );
+
+        const addonCheckboxes = [
+          ...document.querySelectorAll(".cake-addon-choice:checked"),
+        ];
+        const selectedAddons = addonCheckboxes.map(
+          (cb) => CAKE_ADDONS[Number(cb.value)]
+        );
+        const addonsTotal = selectedAddons.reduce(
+          (sum, item) => sum + item.price,
+          0
+        );
+
+        const themeText = (
+          document.getElementById("cake-theme-input")?.value || ""
+        ).trim();
+
+        const finalPrice = chosenModel.price + addonsTotal;
+        const detailsList = [
+          `Massa: ${chosenBatter}`,
+          `Recheios: ${selectedFillings.join(", ")}`,
+        ];
+        if (selectedAddons.length > 0) {
+          detailsList.push(
+            `Adicionais: ${selectedAddons.map((a) => a.name).join(", ")}`
+          );
+        }
+        if (themeText) {
+          detailsList.push(`Tema/Obs: ${themeText}`);
+        }
+
+        const uniqueKey = `${chosenModel.id}|${chosenBatter}|${[
+          ...selectedFillings,
+        ]
+          .sort()
+          .join(",")}|${selectedAddons
+          .map((a) => a.name)
+          .sort()
+          .join(",")}|${themeText}`;
+        const itemName = `${chosenModel.type} (${chosenModel.slices})`;
+
+        const existing = cart.find((item) => item.id === uniqueKey);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            id: uniqueKey,
+            name: itemName,
+            category: "Bolos",
+            flavors: detailsList,
+            price: finalPrice,
+            image: "imagens/bolos/01.jpg",
+            folder: "imagens/bolos",
+            quantity: 1,
+          });
+        }
+
+        saveCartToStorage();
+        updateCartUI();
+        showToast(`${itemName} adicionado à sacola!`);
+
+        fillingCheckboxes.forEach((cb) => (cb.checked = false));
+        addonCheckboxes.forEach((cb) => (cb.checked = false));
+        const themeInput = document.getElementById("cake-theme-input");
+        if (themeInput) themeInput.value = "";
+        const counter = document.getElementById("cake-filling-counter");
+        if (counter) counter.textContent = "0 de 2 recheios selecionados";
+        updateCakeTotalPreview();
+      }
+
+      function addSelectedFlavors() {
+        const selected = [...document.querySelectorAll(".flavor-choice:checked")];
+        if (selected.length === 0) {
+          showToast("Marque pelo menos um sabor para continuar.");
+          return;
+        }
+        if (selected.length > 4) {
+          showToast("Você pode escolher no máximo 4 sabores por categoria.");
+          return;
+        }
+        const category = activeCategory;
+        const packages =
+          category === "Brigadeiros Gourmet"
+            ? activeGourmetPackages
+            : activeTraditionalPackages;
+        const packageIndex = Number(
+          document.querySelector('input[name="flavor-package"]:checked')?.value ||
+            0
+        );
+        const chosen = packages[packageIndex];
+        const allFlavors =
+          category === "Brigadeiros Gourmet"
+            ? activeGourmetFlavors
+            : activeTraditionalFlavors;
+
+        const selectedFlavors = selected.map(
+          (checkbox) => allFlavors[Number(checkbox.value)]
+        );
+        const folderPath =
+          category === "Brigadeiros Gourmet"
+            ? "imagens/brigadeirosgourmet"
+            : "imagens/brigadeirostradicionais";
+
+        const flavorsKey = [...selectedFlavors].sort().join("|");
+        const itemId = `${category}-${chosen.quantity}-${flavorsKey}`;
+        const itemName = `${category} (${chosen.quantity} unidades)`;
+        const itemImage = `${folderPath}/01.jpg`;
+
+        const existing = cart.find((item) => item.id === itemId);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            id: itemId,
+            name: itemName,
+            category: category,
+            flavors: selectedFlavors,
+            price: chosen.price,
+            image: itemImage,
+            folder: folderPath,
+            quantity: 1,
+            packageQuantity: chosen.quantity,
+          });
+        }
+
+        saveCartToStorage();
+        updateCartUI();
+        showToast(
+          `${category} com ${selectedFlavors.length} sabor(es) adicionado à sacola!`
+        );
+        selected.forEach((checkbox) => (checkbox.checked = false));
+        const counter = document.getElementById("flavor-limit-counter");
+        if (counter) counter.textContent = "0 de 4 sabores selecionados";
+      }
+
+      function updateItemQuantity(productId, delta) {
+        const index = cart.findIndex((item) => item.id === productId);
+        if (index === -1) return;
+
+        cart[index].quantity += delta;
+        if (cart[index].quantity <= 0) {
+          cart.splice(index, 1);
+        }
+
+        saveCartToStorage();
+        updateCartUI();
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter((item) => item.id !== productId);
+        saveCartToStorage();
+        updateCartUI();
+      }
+
+      function clearCart() {
+        cart = [];
+        saveCartToStorage();
+        updateCartUI();
+        showToast("Sacola esvaziada.");
+      }
+
+      function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalAmount = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+
+        document.getElementById("cart-badge").textContent = totalItems;
+        document.getElementById("hero-cart-count").textContent = totalItems;
+        document.getElementById(
+          "drawer-count-label"
+        ).textContent = `${totalItems} ${totalItems === 1 ? "item" : "itens"}`;
+
+        const mobileBar = document.getElementById("mobile-floating-bar");
+        if (totalItems > 0) {
+          mobileBar.classList.remove("hidden");
+          document.getElementById("floating-count").textContent = totalItems;
+          document.getElementById("floating-total").textContent =
+            formatBRL(totalAmount);
+        } else {
+          mobileBar.classList.add("hidden");
+        }
+
+        const emptyState = document.getElementById("empty-cart-state");
+        const itemsContainer = document.getElementById("cart-items-container");
+        const checkoutForm = document.getElementById("checkout-form");
+        const cartFooter = document.getElementById("cart-footer");
+        const itemsList = document.getElementById("cart-items-list");
+
+        if (cart.length === 0) {
+          emptyState.classList.remove("hidden");
+          itemsContainer.classList.add("hidden");
+          checkoutForm.classList.add("hidden");
+          cartFooter.classList.add("hidden");
+          updatePixQrCode();
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+        itemsContainer.classList.remove("hidden");
+        checkoutForm.classList.remove("hidden");
+        cartFooter.classList.remove("hidden");
+
+        itemsList.innerHTML = cart
+          .map((item) => {
+            const safeId = item.id.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+            const safeFolder = (item.folder || "").replace(/'/g, "\\'");
+            const flavorsBlock =
+              Array.isArray(item.flavors) && item.flavors.length > 0
+                ? `<div class="mt-1.5 flex flex-wrap gap-1">
+                    ${item.flavors
+                      .map(
+                        (f) =>
+                          `<span class="inline-block px-2 py-0.5 rounded-md bg-white border border-brand-rose/20 text-[11px] font-medium text-brand-cocoaLight">${f}</span>`
+                      )
+                      .join("")}
+                  </div>`
+                : "";
+
+            return `
+        <div class="flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl bg-brand-cream border border-brand-rose/15">
+          <img
+            src="${item.image || "imagens/logo/LOGO DOCE AMOR.png"}"
+            data-attempt="0"
+            onerror="handleProductThumbError(this, '${safeFolder}')"
+            alt="${item.name}"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shrink-0 bg-white border border-brand-rose/10"
+          />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs sm:text-sm font-bold text-brand-cocoa leading-snug">${
+              item.name
+            }</h4>
+            ${flavorsBlock}
+            <p class="text-xs font-bold text-brand-rose mt-1.5">${formatBRL(
+              item.price * item.quantity
+            )}</p>
+
+            <div class="flex items-center justify-between mt-2.5">
+              <div class="inline-flex items-center bg-white rounded-xl border border-brand-rose/20 p-0.5">
+                <button
+                  type="button"
+                  onclick="updateItemQuantity('${safeId}', -1)"
+                  aria-label="Diminuir quantidade"
+                  class="w-7 h-7 rounded-lg hover:bg-brand-blush text-brand-cocoa flex items-center justify-center text-xs transition-colors"
+                >
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span class="px-2.5 text-xs font-extrabold text-brand-cocoa">${
+                  item.quantity
+                }</span>
+                <button
+                  type="button"
+                  onclick="updateItemQuantity('${safeId}', 1)"
+                  aria-label="Aumentar quantidade"
+                  class="w-7 h-7 rounded-lg hover:bg-brand-blush text-brand-cocoa flex items-center justify-center text-xs transition-colors"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="removeFromCart('${safeId}')"
+                aria-label="Remover item"
+                class="text-xs text-brand-cocoaLight hover:text-red-600 p-1.5 transition-colors"
+                title="Remover item"
+              >
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+          })
+          .join("");
+
+        document.getElementById("summary-subtotal").textContent =
+          formatBRL(totalAmount);
+        document.getElementById("summary-total").textContent =
+          formatBRL(totalAmount);
+
+        updatePixQrCode();
+      }
+
+      // =========================================================================
+      // 11. CONTROLE DA GAVETA LATERAL E FORMULÁRIO
+      // =========================================================================
+      function toggleCartDrawer(open) {
+        const drawer = document.getElementById("cart-drawer");
+        const backdrop = document.getElementById("cart-backdrop");
+
+        if (open) {
+          backdrop.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            backdrop.classList.remove("opacity-0");
+            drawer.classList.remove("translate-x-full");
+          });
+          document.body.style.overflow = "hidden";
+          updatePixQrCode();
+        } else {
+          backdrop.classList.add("opacity-0");
+          drawer.classList.add("translate-x-full");
+          setTimeout(() => {
+            backdrop.classList.add("hidden");
+          }, 300);
+          document.body.style.overflow = "";
+        }
+      }
+
+      function setDeliveryType(type) {
+        deliveryType = type;
+        const btnPickup = document.getElementById("btn-type-pickup");
+        const btnUber = document.getElementById("btn-type-uber");
+        const infoText = document.getElementById("delivery-info-text");
+        const infoIcon = document.getElementById("delivery-info-icon");
+        const deliverySummaryText = document.getElementById("summary-delivery");
+
+        if (type === "retirada") {
+          btnPickup.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-brand-cocoa shadow-xs transition-all";
+          btnPickup.querySelector("i").classList.add("text-brand-rose");
+
+          btnUber.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-brand-cocoaLight hover:text-brand-cocoa transition-all";
+          btnUber.querySelector("i").classList.remove("text-brand-rose");
+
+          infoIcon.className =
+            "fa-brands fa-whatsapp text-brand-whatsapp text-base mt-0.5 shrink-0";
+          infoText.textContent =
+            "Ao concluir o pedido, encaminharemos o nosso endereço completo via WhatsApp para a retirada.";
+          deliverySummaryText.textContent = "Retirada no local";
+        } else {
+          btnUber.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-brand-cocoa shadow-xs transition-all";
+          btnUber.querySelector("i").classList.add("text-brand-rose");
+
+          btnPickup.className =
+            "py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-brand-cocoaLight hover:text-brand-cocoa transition-all";
+          btnPickup.querySelector("i").classList.remove("text-brand-rose");
+
+          infoIcon.className =
+            "fa-solid fa-car-side text-brand-rose text-base mt-0.5 shrink-0";
+          infoText.textContent =
+            "Ao concluirmos o pedido, entraremos em contato para tratarmos o envio pela plataforma Uber.";
+          deliverySummaryText.textContent = "Envio via Uber (a combinar)";
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast-notification");
+        const toastMsg = document.getElementById("toast-message");
+        toastMsg.textContent = message;
+
+        toast.classList.remove("opacity-0", "translate-y-2");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+        }, 2400);
+      }
+
+      // =========================================================================
+      // 12. GERAÇÃO DA MENSAGEM E CHECKOUT PARA WHATSAPP
+      // =========================================================================
+      function handleCheckoutSubmit(event) {
+        event.preventDefault();
+
+        const errorBox = document.getElementById("form-error-box");
+        const errorText = document.getElementById("form-error-text");
+        errorBox.classList.add("hidden");
+
+        if (cart.length === 0) {
+          errorText.textContent =
+            "Adicione pelo menos um item à sacola antes de finalizar.";
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        const name = document.getElementById("customer-name").value.trim();
+        const notes = document.getElementById("order-notes").value.trim();
+        const paymentDone =
+          document.getElementById("payment-done-checkbox")?.checked || false;
+
+        if (!name) {
+          errorText.textContent =
+            "Por favor, informe seu nome para identificarmos o pedido.";
+          errorBox.classList.remove("hidden");
+          document.getElementById("customer-name").focus();
+          return;
+        }
+
+        let total = 0;
+        let message = `*NOVO PEDIDO - DOCE AMOR* 🍰\n\n`;
+        message += `*Cliente:* ${name}\n`;
+        message += `*Recebimento:* ${
+          deliveryType === "retirada"
+            ? "Retirada no local (aguardando endereço via WhatsApp)"
+            : "Envio via Uber (a tratar após conclusão)"
+        }\n`;
+
+        message += `\n*ITENS DO PEDIDO:*\n`;
+        cart.forEach((item) => {
+          const subtotal = item.price * item.quantity;
+          total += subtotal;
+          message += `• ${item.quantity}x ${item.name} — ${formatBRL(
+            subtotal
+          )}\n`;
+          if (Array.isArray(item.flavors) && item.flavors.length > 0) {
+            const label = item.category === "Bolos" ? "Detalhes" : "Sabores";
+            message += `   _${label}:_ ${item.flavors.join(" | ")}\n`;
+          }
+        });
+
+        const halfValue = total * 0.5;
+        message += `\n*Total dos Produtos:* ${formatBRL(total)}\n`;
+        message += `*Sinal de 50% (para confecção):* ${formatBRL(halfValue)}\n`;
+        message += `*Forma de Pagamento:* ${
+          paymentType === "pix"
+            ? "Pix (Sinal de 50% via QR Code)"
+            : "Outra forma de pagamento (a tratar via WhatsApp)"
+        }\n`;
+
+        if (paymentType === "pix") {
+          if (paymentDone) {
+            message += `*Status do Pagamento:* ✅ PAGAMENTO FEITO (cliente enviando comprovante)\n`;
+          } else {
+            message += `*Status do Pagamento:* ⏳ Aguardando envio do comprovante do Pix via WhatsApp\n`;
+          }
+        }
+
+        if (notes) {
+          message += `*Observações:* ${notes}\n`;
+        }
+
+        message += `\n_Pedido gerado pelo cardápio digital da Doce Amor._`;
+
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMessage}`;
+
+        document.getElementById("whatsapp-message-preview").textContent =
+          message;
+        document.getElementById("generated-url-input").value = whatsappUrl;
+        document.getElementById("whatsapp-redirect-link").href = whatsappUrl;
+
+        openPreviewModal();
+      }
+
+      function openPreviewModal() {
+        const modal = document.getElementById("preview-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closePreviewModal() {
+        const modal = document.getElementById("preview-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function copyGeneratedMessage() {
+        const text = document.getElementById(
+          "whatsapp-message-preview"
+        ).textContent;
+        const tempTextArea = document.createElement("textarea");
+        tempTextArea.value = text;
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempTextArea);
+
+        const copyBtn = document.getElementById("copy-msg-btn");
+        const originalLabel = copyBtn.textContent;
+        copyBtn.textContent = "Copiado!";
+        setTimeout(() => {
+          copyBtn.textContent = originalLabel;
+        }, 2000);
+      }
+
+      // Inicializa a página ao carregar
+      window.addEventListener("DOMContentLoaded", async () => {
+        loadCartFromStorage();
+        updateCartUI();
+        setDeliveryType("retirada");
+        setPaymentType("pix");
+        await loadProducts();
+      });
+    </script>
+  </body>
+</html>
